@@ -21,7 +21,13 @@ std::string Circle::stringify() const
     return "Circle " + std::to_string(m_radius);
 }
 
-std::unique_ptr<Figure> Circle::create_from(const std::string &representation) const
+
+std::unique_ptr<Cloneable_figure> Circle::clone() const
+{
+    return std::make_unique<Circle>(*this);
+}
+
+std::unique_ptr<Figure> Circle::create_from(const std::string &representation)
 {
     std::istringstream in(representation);
     std::string name;
@@ -32,11 +38,6 @@ std::unique_ptr<Figure> Circle::create_from(const std::string &representation) c
         throw std::invalid_argument("Invalid circle representation: " + representation);
 
     return std::make_unique<Circle>(radius);
-}
-
-std::unique_ptr<Cloneable_figure> Circle::clone() const
-{
-    return std::make_unique<Circle>(*this);
 }
 
 bool Circle::validate(double radius) const

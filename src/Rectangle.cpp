@@ -21,7 +21,12 @@ std::string Rectangle::stringify() const
     return "Rectangle " + std::to_string(m_a) + " " + std::to_string(m_b);
 }
 
-std::unique_ptr<Figure> Rectangle::create_from(const std::string &representation) const
+std::unique_ptr<Cloneable_figure> Rectangle::clone() const
+{
+    return std::make_unique<Rectangle>(*this);
+}
+
+std::unique_ptr<Figure> Rectangle::create_from(const std::string &representation)
 {
     std::istringstream in(representation);
     std::string name;
@@ -32,11 +37,6 @@ std::unique_ptr<Figure> Rectangle::create_from(const std::string &representation
         throw std::invalid_argument("Invalid rectangle representation: " + representation);
 
     return std::make_unique<Rectangle>(a, b);
-}
-
-std::unique_ptr<Cloneable_figure> Rectangle::clone() const
-{
-    return std::make_unique<Rectangle>(*this);
 }
 
 bool Rectangle::check_positive_sides(double a, double b) const

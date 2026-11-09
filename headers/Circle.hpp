@@ -8,11 +8,9 @@ public:
 
     virtual double perimeter() const override;
     virtual std::string stringify() const override;
-
-    // this will need a change so check it
-    virtual std::unique_ptr<Figure> create_from(const std::string& representation) const override;
-    virtual std::unique_ptr<Cloneable_figure> clone() const;
+    virtual std::unique_ptr<Cloneable_figure> clone() const override;
     
+    static std::unique_ptr<Figure> create_from(const std::string& representation);
     
 private:
     bool validate(double radius)const;

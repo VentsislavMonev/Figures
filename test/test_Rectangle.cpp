@@ -126,85 +126,70 @@ TEST(RectangleStringifyTest, PreservesSideOrder)
 
 // create_from()
 
-class RectangleCreateFromTest : public ::testing::Test
+TEST(RectangleCreateFromTest, ValidRepresentation)
 {
-protected:
-    Rectangle prototype{1.0, 1.0};
-};
-
-TEST_F(RectangleCreateFromTest, ValidRepresentation)
-{
-    auto figure = prototype.create_from("Rectangle 3 5");
+    auto figure = Rectangle::create_from("Rectangle 3 5");
     ASSERT_NE(figure, nullptr);
     EXPECT_DOUBLE_EQ(figure->perimeter(), 16.0);
 }
 
-TEST_F(RectangleCreateFromTest, ResultIsARectangle)
+TEST(RectangleCreateFromTest, ResultIsARectangle)
 {
-    auto figure = prototype.create_from("Rectangle 2 3");
+    auto figure = Rectangle::create_from("Rectangle 2 3");
     EXPECT_NE(dynamic_cast<Rectangle*>(figure.get()), nullptr);
 }
 
-TEST_F(RectangleCreateFromTest, DecimalSidesAccepted)
+TEST(RectangleCreateFromTest, DecimalSidesAccepted)
 {
-    auto figure = prototype.create_from("Rectangle 2.5 1.5");
+    auto figure = Rectangle::create_from("Rectangle 2.5 1.5");
     EXPECT_DOUBLE_EQ(figure->perimeter(), 8.0);
 }
 
-TEST_F(RectangleCreateFromTest, ExtraWhitespaceAccepted)
+TEST(RectangleCreateFromTest, ExtraWhitespaceAccepted)
 {
-    EXPECT_NO_THROW(prototype.create_from("   Rectangle    3.0    4.0   "));
+    EXPECT_NO_THROW(Rectangle::create_from("   Rectangle    3.0    4.0   "));
 }
 
-TEST_F(RectangleCreateFromTest, WrongNameThrows)
+TEST(RectangleCreateFromTest, WrongNameThrows)
 {
-    EXPECT_THROW(prototype.create_from("Circle 3 4"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("rectangle 3 4"), std::invalid_argument); // case-sensitive
+    EXPECT_THROW(Rectangle::create_from("Circle 3 4"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("rectangle 3 4"), std::invalid_argument);
 }
 
-TEST_F(RectangleCreateFromTest, MissingSidesThrow)
+TEST(RectangleCreateFromTest, MissingSidesThrow)
 {
-    EXPECT_THROW(prototype.create_from("Rectangle"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Rectangle 3"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 3"), std::invalid_argument);
 }
 
-TEST_F(RectangleCreateFromTest, EmptyStringThrows)
+TEST(RectangleCreateFromTest, EmptyStringThrows)
 {
-    EXPECT_THROW(prototype.create_from(""), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from(""), std::invalid_argument);
 }
 
-TEST_F(RectangleCreateFromTest, NonNumericSidesThrow)
+TEST(RectangleCreateFromTest, NonNumericSidesThrow)
 {
-    EXPECT_THROW(prototype.create_from("Rectangle abc 4"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Rectangle 3 xyz"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle abc 4"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 3 xyz"), std::invalid_argument);
 }
 
-TEST_F(RectangleCreateFromTest, ExtraTokensThrow)
+TEST(RectangleCreateFromTest, ExtraTokensThrow)
 {
-    EXPECT_THROW(prototype.create_from("Rectangle 3 4 5"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Rectangle 3 4 extra"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Rectangle 3 4extra"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Rectangle 3extra 4"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 3 4 5"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 3 4 extra"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 3 4extra"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 3extra 4"), std::invalid_argument);
 }
 
-TEST_F(RectangleCreateFromTest, InvalidSideValuesThrow)
+TEST(RectangleCreateFromTest, InvalidSideValuesThrow)
 {
-    EXPECT_THROW(prototype.create_from("Rectangle 0 4"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Rectangle 3 0"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Rectangle 0 0"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 0 4"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 3 0"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 0 0"), std::invalid_argument);
 
-    EXPECT_THROW(prototype.create_from("Rectangle -3 4"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Rectangle 3 -4"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Rectangle -3 -4"), std::invalid_argument);
-}
-
-TEST_F(RectangleCreateFromTest, DoesNotDependOnPrototypeState)
-{
-    Rectangle other(100.0, 200.0);
-    auto a = prototype.create_from("Rectangle 5 6");
-    auto b = other.create_from("Rectangle 5 6");
-    EXPECT_DOUBLE_EQ(a->perimeter(), b->perimeter());
-    EXPECT_EQ(a->stringify(), b->stringify());
+    EXPECT_THROW(Rectangle::create_from("Rectangle -3 4"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle 3 -4"), std::invalid_argument);
+    EXPECT_THROW(Rectangle::create_from("Rectangle -3 -4"), std::invalid_argument);
 }
 
 // clone()

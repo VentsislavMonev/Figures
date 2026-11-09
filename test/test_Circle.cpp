@@ -100,89 +100,75 @@ TEST(CircleStringifyTest, FractionalRadius)
 
 // create_from()
 
-class CircleCreateFromTest : public ::testing::Test
+TEST(CircleCreateFromTest, ValidRepresentation)
 {
-protected:
-    Circle prototype{1.0};
-};
-
-TEST_F(CircleCreateFromTest, ValidRepresentation)
-{
-    auto figure = prototype.create_from("Circle 4.5");
+    auto figure = Circle::create_from("Circle 4.5");
     ASSERT_NE(figure, nullptr);
     EXPECT_DOUBLE_EQ(figure->perimeter(), 2.0 * std::numbers::pi * 4.5);
 }
 
-TEST_F(CircleCreateFromTest, ResultIsACircle)
+TEST(CircleCreateFromTest, ResultIsACircle)
 {
-    auto figure = prototype.create_from("Circle 2");
+    auto figure = Circle::create_from("Circle 2");
     EXPECT_NE(dynamic_cast<Circle*>(figure.get()), nullptr);
 }
 
-TEST_F(CircleCreateFromTest, IntegerRadiusAccepted)
+TEST(CircleCreateFromTest, IntegerRadiusAccepted)
 {
-    auto figure = prototype.create_from("Circle 7");
+    auto figure = Circle::create_from("Circle 7");
     EXPECT_DOUBLE_EQ(figure->perimeter(), 2.0 * std::numbers::pi * 7.0);
 }
 
-TEST_F(CircleCreateFromTest, ExtraWhitespaceAccepted)
+TEST(CircleCreateFromTest, ExtraWhitespaceAccepted)
 {
-    EXPECT_NO_THROW(prototype.create_from("  Circle    3.0   "));
+    EXPECT_NO_THROW(Circle::create_from("  Circle    3.0   "));
 }
 
-TEST_F(CircleCreateFromTest, WrongNameThrows)
+TEST(CircleCreateFromTest, WrongNameThrows)
 {
-    EXPECT_THROW(prototype.create_from("Square 3.0"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("circle 3.0"), std::invalid_argument); // case-sensitive
+    EXPECT_THROW(Circle::create_from("Square 3.0"), std::invalid_argument);
+    EXPECT_THROW(Circle::create_from("circle 3.0"), std::invalid_argument);
 }
 
-TEST_F(CircleCreateFromTest, MissingRadiusThrows)
+TEST(CircleCreateFromTest, MissingRadiusThrows)
 {
-    EXPECT_THROW(prototype.create_from("Circle"), std::invalid_argument);
+    EXPECT_THROW(Circle::create_from("Circle"), std::invalid_argument);
 }
 
-TEST_F(CircleCreateFromTest, EmptyStringThrows)
+TEST(CircleCreateFromTest, EmptyStringThrows)
 {
-    EXPECT_THROW(prototype.create_from(""), std::invalid_argument);
+    EXPECT_THROW(Circle::create_from(""), std::invalid_argument);
 }
 
-TEST_F(CircleCreateFromTest, NonNumericRadiusThrows)
+TEST(CircleCreateFromTest, NonNumericRadiusThrows)
 {
-    EXPECT_THROW(prototype.create_from("Circle abc"), std::invalid_argument);
+    EXPECT_THROW(Circle::create_from("Circle abc"), std::invalid_argument);
 }
 
-TEST_F(CircleCreateFromTest, ExtraTokensThrow)
+TEST(CircleCreateFromTest, ExtraTokensThrow)
 {
-    EXPECT_THROW(prototype.create_from("Circle 3.0 4.0"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Circle 3.0 extra"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Circle 3.0extra"), std::invalid_argument);
+    EXPECT_THROW(Circle::create_from("Circle 3.0 4.0"), std::invalid_argument);
+    EXPECT_THROW(Circle::create_from("Circle 3.0 extra"), std::invalid_argument);
+    EXPECT_THROW(Circle::create_from("Circle 3.0extra"), std::invalid_argument);
 }
 
-TEST_F(CircleCreateFromTest, InvalidRadiusValueThrows)
+TEST(CircleCreateFromTest, InvalidRadiusValueThrows)
 {
-    EXPECT_THROW(prototype.create_from("Circle 0"), std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("Circle -2"), std::invalid_argument);
+    EXPECT_THROW(Circle::create_from("Circle 0"), std::invalid_argument);
+    EXPECT_THROW(Circle::create_from("Circle -2"), std::invalid_argument);
 }
 
-TEST_F(CircleCreateFromTest, ErrorMessageContainsRepresentation)
+TEST(CircleCreateFromTest, ErrorMessageContainsRepresentation)
 {
     try
     {
-        prototype.create_from("Square 3.0");
+        Circle::create_from("Square 3.0");
         FAIL() << "Expected std::invalid_argument";
     }
     catch (const std::invalid_argument& e)
     {
         EXPECT_NE(std::string(e.what()).find("Square 3.0"), std::string::npos);
     }
-}
-
-TEST_F(CircleCreateFromTest, DoesNotDependOnPrototypeState)
-{
-    Circle other(100.0);
-    auto a = prototype.create_from("Circle 5");
-    auto b = other.create_from("Circle 5");
-    EXPECT_DOUBLE_EQ(a->perimeter(), b->perimeter());
 }
 
 // clone()

@@ -11,23 +11,13 @@ public:
     virtual ~Printable() = default;
 };
 
-
-//to check this again in the future it probably needs changes
-class String_to_figure
-{
-public:
-    virtual std::unique_ptr<Figure> create_from(const std::string& representation) const = 0;
-    virtual ~String_to_figure() = default;
-};
-
-class Figure:public Printable, public String_to_figure
+class Figure:public Printable
 {
 public:
     virtual double perimeter() const = 0;
     virtual ~Figure() = default;
     
     virtual std::string stringify() const override = 0;
-    virtual std::unique_ptr<Figure> create_from(const std::string& representation) const override = 0;
 private:
 };
 
@@ -39,7 +29,6 @@ public:
 
     virtual double perimeter() const override = 0 ;
     virtual std::string stringify() const override = 0;
-    virtual std::unique_ptr<Figure> create_from(const std::string& representation) const override = 0;
 };
 
 

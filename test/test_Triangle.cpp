@@ -99,73 +99,54 @@ TEST(TriangleTest, Stringifies_decimal_correctly)
 
 TEST(TriangleTest, CreatesTriangleFromValidRepresentation)
 {
-    Triangle prototype(3, 4, 5);
-
-    std::unique_ptr<Figure> figure = prototype.create_from("Triangle 6 8 10");
+    std::unique_ptr<Figure> figure = Triangle::create_from("Triangle 6 8 10");
 
     ASSERT_NE(figure, nullptr);
 
     EXPECT_DOUBLE_EQ(figure->perimeter(), 24.0);
-    EXPECT_EQ(figure->stringify(),"Triangle 6.000000 8.000000 10.000000");
+    EXPECT_EQ(figure->stringify(), "Triangle 6.000000 8.000000 10.000000");
 }
 
 TEST(TriangleTest, ExtraWhitespaceAccepted)
 {
-    Triangle prototype(3, 4, 5);
-
-    EXPECT_NO_THROW(prototype.create_from("  Triangle    3.0   4        5.1"));
+    EXPECT_NO_THROW(Triangle::create_from("  Triangle    3.0   4        5.1"));
 }
 
 TEST(TriangleTest, ThrowsForIncorrectName)
 {
-    Triangle prototype(3, 4, 5);
-
-    EXPECT_THROW(prototype.create_from("Square 3 4 5"),std::invalid_argument);
-    EXPECT_THROW(prototype.create_from("triangle 3 4 5"),std::invalid_argument);
+    EXPECT_THROW(Triangle::create_from("Square 3 4 5"), std::invalid_argument);
+    EXPECT_THROW(Triangle::create_from("triangle 3 4 5"), std::invalid_argument);
 }
 
 TEST(TriangleTest, ThrowsForMissingParameters)
 {
-    Triangle prototype(3, 4, 5);
-
-    EXPECT_THROW(prototype.create_from("Triangle 3 4"),std::invalid_argument);
+    EXPECT_THROW(Triangle::create_from("Triangle 3 4"), std::invalid_argument);
 }
 
 TEST(TriangleTest, ThrowsForExtraParameters)
 {
-    Triangle prototype(3, 4, 5);
-
-    EXPECT_THROW(prototype.create_from("Triangle 3 4 5 6"),std::invalid_argument);
+    EXPECT_THROW(Triangle::create_from("Triangle 3 4 5 6"), std::invalid_argument);
 }
 
 TEST(TriangleTest, ThrowsForNonNumericParameters)
 {
-    Triangle prototype(3, 4, 5);
-
-    EXPECT_THROW(prototype.create_from("Triangle a b c"),std::invalid_argument);
+    EXPECT_THROW(Triangle::create_from("Triangle a b c"), std::invalid_argument);
 }
 
 TEST(TriangleTest, ThrowsForInvalidTriangleRepresentation)
 {
-    Triangle prototype(3, 4, 5);
-
-    EXPECT_THROW(prototype.create_from("Triangle 1 2 3"),std::invalid_argument);
+    EXPECT_THROW(Triangle::create_from("Triangle 1 2 3"), std::invalid_argument);
 }
 
 TEST(TriangleTest, ThrowsForAlmostValidRepresentation)
 {
-    Triangle prototype(3, 4, 5);
-
-    EXPECT_THROW(prototype.create_from("Triangle 4 5b 6"),std::invalid_argument);
+    EXPECT_THROW(Triangle::create_from("Triangle 4 5b 6"), std::invalid_argument);
 }
 
 TEST(TriangleTest, ThrowsForEmptyRepresentation)
 {
-    Triangle prototype(3, 4, 5);
-
-    EXPECT_THROW(prototype.create_from(""),std::invalid_argument);
+    EXPECT_THROW(Triangle::create_from(""), std::invalid_argument);
 }
-
 // Clone tests
 
 TEST(TriangleTest, ClonesTriangleCorrectly)

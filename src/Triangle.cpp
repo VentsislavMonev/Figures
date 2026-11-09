@@ -22,8 +22,12 @@ std::string Triangle::stringify() const
     return "Triangle "  + std::to_string(m_a) + " " + std::to_string(m_b) + " " + std::to_string(m_c);
 }
 
-// could need a change here
-std::unique_ptr<Figure> Triangle::create_from(const std::string &representation) const
+std::unique_ptr<Cloneable_figure> Triangle::clone() const
+{
+    return std::make_unique<Triangle>(*this);
+}
+
+std::unique_ptr<Figure> Triangle::create_from(const std::string &representation)
 {
     std::istringstream in(representation);
     std::string name;
@@ -33,13 +37,7 @@ std::unique_ptr<Figure> Triangle::create_from(const std::string &representation)
     if (!(in >> name >> x >> y >> z) || (in>>extra) || name != "Triangle")
         throw std::invalid_argument("Invalid triangle representation: " + representation);
 
-    return std::make_unique<Triangle>(x, y, z);
-}
-
-std::unique_ptr<Cloneable_figure> Triangle::clone() const
-{
-    return std::make_unique<Triangle>(*this);
-}
+    return std::make_unique<Triangle>(x, y, z);}
 
 bool Triangle::validate(double a, double b, double c) const
 {
