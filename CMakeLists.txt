@@ -1,13 +1,13 @@
 cmake_minimum_required(VERSION 3.14)
 project(MyProject CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Everything except main.cpp goes into a library so tests can link to it
 add_library(core
-    src/calculator.cpp
     src/Triangle.cpp
+    src/Circle.cpp
+    src/Rectangle.cpp
 )
 target_include_directories(core PUBLIC headers)
 
