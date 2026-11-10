@@ -21,7 +21,7 @@ std::string Rectangle::stringify() const
     return "Rectangle " + std::to_string(m_a) + " " + std::to_string(m_b);
 }
 
-std::unique_ptr<Cloneable_figure> Rectangle::clone() const
+std::unique_ptr<Figure> Rectangle::clone() const
 {
     return std::make_unique<Rectangle>(*this);
 }

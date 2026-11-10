@@ -15,20 +15,10 @@ class Figure:public Printable
 {
 public:
     virtual double perimeter() const = 0;
+    virtual std::unique_ptr<Figure> clone() const = 0;
     virtual ~Figure() = default;
     
     virtual std::string stringify() const override = 0;
 private:
 };
-
-class Cloneable_figure : public Figure
-{
-public:
-    virtual std::unique_ptr<Cloneable_figure> clone() const = 0;
-    virtual ~Cloneable_figure() = default;
-
-    virtual double perimeter() const override = 0 ;
-    virtual std::string stringify() const override = 0;
-};
-
 

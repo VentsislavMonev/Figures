@@ -22,7 +22,7 @@ std::string Circle::stringify() const
 }
 
 
-std::unique_ptr<Cloneable_figure> Circle::clone() const
+std::unique_ptr<Figure> Circle::clone() const
 {
     return std::make_unique<Circle>(*this);
 }

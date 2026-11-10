@@ -22,7 +22,7 @@ std::string Triangle::stringify() const
     return "Triangle "  + std::to_string(m_a) + " " + std::to_string(m_b) + " " + std::to_string(m_c);
 }
 
-std::unique_ptr<Cloneable_figure> Triangle::clone() const
+std::unique_ptr<Figure> Triangle::clone() const
 {
     return std::make_unique<Triangle>(*this);
 }

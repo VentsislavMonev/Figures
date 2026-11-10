@@ -3,25 +3,25 @@
 #include <string>
 #include "Figure.hpp"
 
-class Stub_figure : public Cloneable_figure
+class Stub_figure : public Figure
 {
 public:
     double perimeter() const override { return 42.0; }
     std::string stringify() const override { return "stub"; }
-    std::unique_ptr<Cloneable_figure> clone() const override
+    std::unique_ptr<Figure> clone() const override
     {
         return std::make_unique<Stub_figure>(*this);
     }
 };
 
-TEST(CloneableFigureContract, WorksThroughBasePointer)
+TEST(FigureContract, WorksThroughBasePointer)
 {
-    std::unique_ptr<Cloneable_figure> f = std::make_unique<Stub_figure>();
+    std::unique_ptr<Figure> f = std::make_unique<Stub_figure>();
     EXPECT_DOUBLE_EQ(f->perimeter(), 42.0);
     EXPECT_EQ(f->stringify(), "stub");
 }
 
-TEST(CloneableFigureContract, CloneReturnsDistinctObject)
+TEST(FigureContract, CloneReturnsDistinctObject)
 {
     Stub_figure original;
     auto copy = original.clone();

@@ -1,14 +1,14 @@
 #pragma once
 #include "Figure.hpp"
 
-class Circle: public Cloneable_figure
+class Circle: public Figure
 {
 public:
     Circle(double radius);
 
     virtual double perimeter() const override;
     virtual std::string stringify() const override;
-    virtual std::unique_ptr<Cloneable_figure> clone() const override;
+    virtual std::unique_ptr<Figure> clone() const override;
     
     static std::unique_ptr<Figure> create_from(const std::string& representation);
     

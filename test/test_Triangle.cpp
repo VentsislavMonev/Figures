@@ -153,7 +153,7 @@ TEST(TriangleTest, ClonesTriangleCorrectly)
 {
     Triangle triangle(3, 4, 5);
 
-    std::unique_ptr<Cloneable_figure> cloned = triangle.clone();
+    std::unique_ptr<Figure> cloned = triangle.clone();
 
     ASSERT_NE(cloned, nullptr);
 

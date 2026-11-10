@@ -203,7 +203,7 @@ TEST(CircleCloneTest, ClonePreservesState)
 
 TEST(CircleCloneTest, CloneOutlivesOriginal)
 {
-    std::unique_ptr<Cloneable_figure> copy;
+    std::unique_ptr<Figure> copy;
     {
         Circle temp(4.0);
         copy = temp.clone();
@@ -226,9 +226,9 @@ TEST(CirclePolymorphismTest, UsableThroughPrintableInterface)
     EXPECT_EQ(p->stringify(), "Circle " + std::to_string(2.0));
 }
 
-TEST(CirclePolymorphismTest, CloneThroughCloneableFigureInterface)
+TEST(CirclePolymorphismTest, CloneThroughFigureInterface)
 {
-    std::unique_ptr<Cloneable_figure> f = std::make_unique<Circle>(5.0);
+    std::unique_ptr<Figure> f = std::make_unique<Circle>(5.0);
     auto copy = f->clone();
     EXPECT_DOUBLE_EQ(copy->perimeter(), f->perimeter());
 }

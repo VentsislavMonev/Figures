@@ -224,7 +224,7 @@ TEST(RectangleCloneTest, ClonePreservesState)
 
 TEST(RectangleCloneTest, CloneOutlivesOriginal)
 {
-    std::unique_ptr<Cloneable_figure> copy;
+    std::unique_ptr<Figure> copy;
     {
         Rectangle temp(4.0, 5.0);
         copy = temp.clone();
@@ -251,9 +251,9 @@ TEST(RectanglePolymorphismTest, UsableThroughPrintableInterface)
               "Rectangle " + std::to_string(1.0) + " " + std::to_string(2.0));
 }
 
-TEST(RectanglePolymorphismTest, CloneThroughCloneableFigureInterface)
+TEST(RectanglePolymorphismTest, CloneThroughFigureInterface)
 {
-    std::unique_ptr<Cloneable_figure> f = std::make_unique<Rectangle>(5.0, 6.0);
+    std::unique_ptr<Figure> f = std::make_unique<Rectangle>(5.0, 6.0);
     auto copy = f->clone();
     EXPECT_DOUBLE_EQ(copy->perimeter(), f->perimeter());
 }
