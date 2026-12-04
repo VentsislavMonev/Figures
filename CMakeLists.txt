@@ -8,6 +8,9 @@ add_library(core
     src/Triangle.cpp
     src/Circle.cpp
     src/Rectangle.cpp
+    src/Stream_factory.cpp
+    src/Random_factory.cpp
+    src/Figure_registry.cpp
 )
 target_include_directories(core PUBLIC headers)
 

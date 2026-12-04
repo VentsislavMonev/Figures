@@ -9,27 +9,23 @@
 #include <utility>
 #include <vector>
 
-Random_factory::Random_factory(std::shared_ptr<const Figure_registry> registry, double max_value, double min_value, unsigned int max_attempts)
+Random_factory::Random_factory(std::shared_ptr<const Figure_registry> registry, double min_value, double max_value, unsigned int max_attempts)
     : Figure_factory(std::move(registry)),
       gen(std::random_device{}()),
       m_min_value(validate_min_value(min_value)),
       m_max_value(validate_max_value(max_value, min_value)),
-      max_attempts(validate_max_attempts(max_attempts))
-    {
-        // not in initializer list because dist needs m_min_value and m_max_value to be initialized first
-        dist = std::uniform_real_distribution<double>(m_min_value, m_max_value);
-    }
+      max_attempts(validate_max_attempts(max_attempts)),
+      dist(std::uniform_real_distribution<double>(min_value, max_value))
+    { }
 
-Random_factory::Random_factory(std::shared_ptr<const Figure_registry> registry, double max_value, double min_value, unsigned int max_attempts, std::uint64_t seed)
+Random_factory::Random_factory(std::shared_ptr<const Figure_registry> registry, double min_value, double max_value, unsigned int max_attempts, std::uint64_t seed)
     : Figure_factory(std::move(registry)),
       gen(seed),
       m_min_value(validate_min_value(min_value)),
       m_max_value(validate_max_value(max_value, min_value)),
-      max_attempts(validate_max_attempts(max_attempts))
-    {
-        // not in initializer list because dist needs m_min_value and m_max_value to be initialized first
-        dist = std::uniform_real_distribution<double>(m_min_value, m_max_value);
-    }
+      max_attempts(validate_max_attempts(max_attempts)),
+      dist(std::uniform_real_distribution<double>(min_value, max_value))
+    { }
 
 std::unique_ptr<Figure> Random_factory::create()
 {
@@ -75,6 +71,7 @@ unsigned int Random_factory::validate_max_attempts(unsigned int max_attempts)
         throw std::invalid_argument("max_attempts must be greater than 0");
     return max_attempts;
 }
+
 
 double Random_factory::validate_min_value(double min_value)
 {
