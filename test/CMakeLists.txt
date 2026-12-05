@@ -13,6 +13,7 @@ add_executable(unit_tests
     test_Circle.cpp
     test_Rectangle.cpp
     test_Random_factory.cpp
+    test_Stream_factory.cpp
 )
 target_link_libraries(unit_tests PRIVATE core GTest::gtest_main)
 
